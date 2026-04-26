@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Georgia", serif;
+  --font-sans: "Helvetica Neue", "Arial", sans-serif;
+  --font-display: "Montserrat", sans-serif;
+  
+  --color-brand-red: #B91C1C;
+  --color-brand-gold: #D4AF37;
+  --color-brand-ink: #1A1A1A;
+  --color-brand-white: #FFFFFF;
+  --color-brand-bg: #F9F9F9;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-brand-bg text-brand-ink selection:bg-brand-red/10 selection:text-brand-red;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.glass-nav {
+  @apply bg-white border-b-2 border-brand-gold shadow-md;
+}
+
+.btn-red {
+  @apply px-7 py-3 rounded-sm font-semibold text-xs tracking-widest uppercase border-2 cursor-pointer transition-all duration-300;
+  @apply bg-brand-red text-white border-transparent hover:bg-red-800;
+}
+
+.btn-outline {
+  @apply px-7 py-3 rounded-sm font-semibold text-xs tracking-widest uppercase border-2 cursor-pointer transition-all duration-300;
+  @apply border-brand-gold text-brand-gold bg-transparent hover:bg-brand-gold hover:text-white;
+}
+
+.premium-card {
+  @apply bg-white p-6 rounded-xl border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-md;
+}
+
+.section-accent {
+  @apply text-[11px] uppercase tracking-[3px] text-brand-red font-bold flex items-center gap-3 after:content-[''] after:flex-grow after:h-[1px] after:bg-gray-100;
+}
+
+.hero-gradient-overlay {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4));
+}
